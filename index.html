@@ -133,7 +133,7 @@ html.js .rv.in{opacity:1;transform:translate3d(0,0,0) scale(1)}
 .cap-body p{font-size:14.5px;line-height:1.58;color:var(--ink2);padding-top:9px;padding-right:6px}
 
 .cap-stage{background:none;border:0;border-radius:0;padding:0;display:flex;flex-direction:column;align-items:center;box-shadow:none}
-.cap-mob-desc,.mob-dots{display:none}
+.cap-mob-desc,.cap-mob-wrap,.mob-dots{display:none}
 .cap-dev-wrap{position:relative;display:flex;justify-content:center;align-items:center}
 .cap-stage .dev{--w:276px}
 
@@ -181,41 +181,24 @@ html.js .rv.in{opacity:1;transform:translate3d(0,0,0) scale(1)}
 .sc-row{display:flex;align-items:center;gap:9px;padding:9px 12px;border-radius:12px;background:var(--sheet);border:1px solid var(--line);font-size:13px;font-weight:500;color:var(--ink)}
 .sc-row svg{width:15px;height:15px;color:var(--accent);flex:none}
 
-/* ===== Security Vault & On-Device Engine ===== */
-.arch-grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(32px,4.5vw,56px);align-items:center;margin-top:48px}
-.vault-pts{display:grid;grid-template-columns:1fr 1fr;gap:28px 34px}
-.vault-pts>div{position:relative;border-top:1px solid var(--line);padding-top:18px}
-.vault-pts>div::before{content:"";position:absolute;top:-1px;left:0;width:24px;height:2px;background:var(--accent);border-radius:2px}
-.vault-pts b{display:block;font-family:"Manrope",sans-serif;font-size:17px;font-weight:700;letter-spacing:-.02em;color:var(--ink);margin-bottom:6px}
-.vault-pts span{display:block;font-size:14.5px;line-height:1.56;color:var(--ink2)}
-
-.engine-card{background:none;border:0;border-radius:0;padding:0;box-shadow:none}
-.engine-top{display:flex;align-items:center;gap:clamp(22px,3vw,34px)}
-.chip-viz{position:relative;width:184px;height:184px;flex:none;line-height:0}
-.chip-viz svg{width:100%;height:100%;display:block;overflow:visible}
-.chip-viz .pulse{stroke-dasharray:14 70;stroke-dashoffset:84;opacity:0}
-html.js .chip-viz.on .pulse{opacity:.9;animation:cpulse 3.4s linear infinite}
-html.js .chip-viz.on .pulse.p2{animation-delay:.85s}
-html.js .chip-viz.on .pulse.p3{animation-delay:1.7s}
-html.js .chip-viz.on .pulse.p4{animation-delay:2.55s}
-@keyframes cpulse{to{stroke-dashoffset:0}}
-.chip-viz .cglow{transform-origin:110px 110px}
-html.js .chip-viz.on .cglow{animation:cbreathe 5s ease-in-out infinite}
-@keyframes cbreathe{0%,100%{opacity:.6;transform:scale(.97)}50%{opacity:1;transform:scale(1.03)}}
-.engine-stat{flex:1;min-width:0;text-align:left}
-.engine-k{font-size:12.5px;font-weight:600;color:var(--ink2);letter-spacing:-.005em}
-.engine-num{font-family:"Manrope",sans-serif;font-size:clamp(30px,2.8vw,38px);font-weight:700;line-height:1.08;letter-spacing:-.038em;color:var(--ink);margin-top:6px}
-.engine-sub{font-size:14px;line-height:1.5;color:var(--ink2);margin-top:8px}
-.engine-bar{height:5px;border-radius:99px;background:var(--raised);overflow:hidden;margin-top:16px}
-.engine-bar i{display:block;height:100%;width:100%;border-radius:99px;background:linear-gradient(90deg,var(--accent-l),var(--accent));transform-origin:left center}
-html.js .engine-top.on .engine-bar i{animation:vscale 6s ease-in-out infinite both}
-@keyframes vscale{0%{transform:scaleX(.22)}45%,88%{transform:scaleX(1)}100%{transform:scaleX(.22)}}
-.engine-lbls{display:flex;justify-content:space-between;font-size:11.5px;margin-top:7px;color:var(--ink2);font-weight:500}
-.engine-lbls b{color:var(--accent);font-weight:600}
-.tiers{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:24px;padding-top:20px;border-top:1px solid var(--line)}
-.tier{background:var(--sheet);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
-.tier b{display:block;font-size:13px;font-weight:700;color:var(--ink)}
-.tier span{display:block;font-size:12px;color:var(--ink2);margin-top:2px;line-height:1.4}
+/* ===== Privacy & On-Device Silicon (matches site card system) ===== */
+.priv-wrap{margin-top:44px;display:flex;flex-direction:column;gap:16px}
+.priv-chip{background:var(--sheet);border:0;border-radius:24px;padding:28px 30px;display:flex;align-items:center;justify-content:space-between;gap:28px}
+.priv-chip-l{display:flex;align-items:center;gap:18px;min-width:0}
+.priv-mark{width:50px;height:50px;border-radius:15px;background:var(--ink);display:flex;align-items:center;justify-content:center;flex:none}
+.priv-mark svg{height:23px;width:auto}
+.priv-chip h3{font-family:"Manrope",sans-serif;font-size:21px;font-weight:700;letter-spacing:-.028em;line-height:1.18;color:var(--ink)}
+.priv-chip p{font-size:14.5px;line-height:1.5;color:var(--ink2);margin-top:4px}
+.priv-tiers{display:flex;gap:10px;flex:none}
+.priv-tier{background:#ffffff;border-radius:15px;padding:12px 16px;min-width:162px;box-shadow:0 8px 22px -18px rgba(15,20,30,.14)}
+.priv-tier b{display:block;font-family:"Manrope",sans-serif;font-size:14px;font-weight:700;letter-spacing:-.015em;color:var(--ink)}
+.priv-tier span{display:block;font-size:12.5px;color:var(--ink2);margin-top:2px;line-height:1.35}
+.priv-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.priv-card{background:var(--sheet);border:0;border-radius:24px;padding:26px 26px;text-align:left;display:flex;flex-direction:column;justify-content:space-between;gap:18px}
+.priv-ico{width:36px;height:36px;border-radius:11px;background:#ffffff;color:var(--accent);display:flex;align-items:center;justify-content:center;flex:none;box-shadow:0 6px 16px -12px rgba(15,20,30,.16)}
+.priv-ico svg{width:17px;height:17px;display:block}
+.priv-card b{display:block;font-family:"Manrope",sans-serif;font-size:18px;font-weight:700;letter-spacing:-.02em;color:var(--ink);margin-bottom:5px}
+.priv-card p{margin:0;font-size:14.5px;line-height:1.54;color:var(--ink2)}
 
 /* ===== Climate / No Data Centers + Growing Botanicals ===== */
 #climate{background:linear-gradient(180deg,#eef6f1 0%,#e2efe7 100%);border-top:1px solid rgba(25,74,50,.07);border-bottom:1px solid rgba(25,74,50,.07);padding-bottom:136px;overflow:hidden}
@@ -480,7 +463,9 @@ footer{padding:26px 24px;font-size:13.5px;color:var(--ink2);background:var(--bg)
   .seg span{font-size:10px;gap:3px}
   .mapp{left:24px;right:24px}
   .cmp{left:24px;right:24px}
-  .arch-grid{grid-template-columns:1fr;gap:36px}
+  .priv-chip{flex-direction:column;align-items:flex-start;gap:18px}
+  .priv-tiers{width:100%}
+  .priv-tier{flex:1;min-width:0}
 }
 @media(max-width:900px){
   .bento{grid-template-columns:repeat(2,1fr)}
@@ -502,16 +487,16 @@ footer{padding:26px 24px;font-size:13.5px;color:var(--ink2);background:var(--bg)
   .mm .links a{font-size:18px;font-weight:500;padding:15px 2px;color:var(--ink);border-top:1px solid var(--line)}
   .mm .links a:first-child{border-top:0}
 
-  /* ===== Hero: spacious Apple-style opening with bold bottom-anchored phone ===== */
-  .hero{min-height:0;display:block;padding:42px 22px 0;overflow:hidden}
-  .hin{display:block;text-align:center}
-  .ht{text-align:center;transform:none;opacity:1}
+  /* ===== Hero: fills full first screen with bold bottom-anchored phone ===== */
+  .hero{height:calc(100vh - 54px);height:calc(100svh - 54px);min-height:560px;display:flex;flex-direction:column;padding:42px 22px 0;overflow:hidden}
+  .hin{flex:1;min-height:0;display:flex;flex-direction:column;text-align:center}
+  .ht{flex:none;text-align:center;transform:none;opacity:1}
   .hp{transform:none}
   .hero .lg{display:none}
   .hero h1{font-size:clamp(36px,10vw,48px);line-height:1.04;letter-spacing:-.045em}
   .hero .sub{font-size:16.5px;line-height:1.5;margin:16px auto 0;max-width:22em}
   .hero-meta{display:none}
-  .hero .stage{margin:32px auto 0;max-height:460px;overflow:hidden;align-items:flex-start}
+  .hero .stage{flex:1;min-height:0;margin:34px auto 0;overflow:hidden;align-items:flex-start}
   .glow{width:min(360px,96vw);top:36%}
   .hero .dev.xl{--w:min(304px,82vw);box-shadow:0 0 0 1.5px #38393e inset,0 24px 52px -20px rgba(15,22,34,.34)}
 
@@ -524,23 +509,19 @@ footer{padding:26px 24px;font-size:13.5px;color:var(--ink2);background:var(--bg)
   .cta h2{font-size:clamp(30px,8.4vw,40px);margin-bottom:12px}
   .cta p{font-size:16px;max-width:21em;margin-bottom:26px}
 
-  /* ===== Capabilities: fits cleanly in one phone screen ===== */
-  #capabilities{padding:32px 20px 28px}
-  #capabilities .c h2{font-size:clamp(24px,6.8vw,30px);line-height:1.1;max-width:17em;margin:0 auto}
+  /* ===== Capabilities: airy swipeable phone gallery fitting on one screen ===== */
+  #capabilities{padding:40px 20px 36px}
+  #capabilities .c h2{font-size:clamp(24px,6.8vw,30px);line-height:1.12;max-width:17em;margin:0 auto}
   #capabilities .c p{display:none}
-  .cap-grid{grid-template-columns:1fr;gap:10px;margin-top:14px}
-  .cap-list{flex-direction:row;flex-wrap:wrap;justify-content:center;overflow:visible;gap:6px;border:0;max-width:260px;margin:0 auto;padding:0}
-  .cap-item{flex:none;width:auto;min-height:32px;padding:5px 12px;border-radius:999px;background:#ffffff;border:1px solid var(--line);box-shadow:0 1px 2px rgba(15,15,20,.03);display:inline-flex;align-items:center;justify-content:center;transition:background .2s,border-color .2s,color .2s}
-  .cap-item::before,.cap-tag,.cap-body{display:none}
-  .cap-item:hover{background:#ffffff}
-  .cap-item.active{background:var(--ink);border-color:var(--ink);border-radius:999px;margin:0;box-shadow:0 8px 18px -12px rgba(15,20,30,.42)}
-  .cap-t{font-size:12.5px;font-weight:600;color:var(--ink2);white-space:nowrap}
-  .cap-t .cap-tl{display:none}
-  .cap-t .cap-ts{display:inline}
-  .cap-item.active .cap-t,.cap-item.active:hover .cap-t{color:#ffffff}
-  .cap-mob-desc{display:block;text-align:center;max-width:310px;margin:0 auto;font-size:13px;line-height:1.4;color:var(--ink2);min-height:37px}
-  .cap-stage{order:0;padding:0;gap:12px}
-  .cap-stage .dev{--w:clamp(196px,calc((100svh - 332px)/2.18),232px)}
+  .cap-grid{display:none}
+  .cap-mob-wrap{display:block;margin-top:24px}
+  .cap-mob-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;gap:22px;margin:0 -20px;padding:4px calc((100vw - min(272px,74vw))/2) 10px}
+  .cap-mob-track::-webkit-scrollbar{display:none}
+  .cap-slide{flex:0 0 min(272px,74vw);scroll-snap-align:center;display:flex;flex-direction:column;align-items:center;text-align:center}
+  .cap-slide .dev{--w:clamp(192px,calc((100svh - 332px)/2.18),226px)}
+  .cap-slide h3{font-family:"Manrope",sans-serif;font-size:17px;font-weight:700;letter-spacing:-.022em;color:var(--ink);line-height:1.2;margin-top:18px;opacity:0;transition:opacity .28s ease}
+  .cap-slide p{font-size:13.5px;line-height:1.45;color:var(--ink2);margin:5px auto 0;max-width:255px;min-height:38px;opacity:0;transition:opacity .28s ease}
+  .cap-slide.on h3,.cap-slide.on p{opacity:1}
 
   /* ===== Climate: swipeable card deck with plants immediately visible below ===== */
   #climate{padding:76px 22px 118px}
@@ -580,19 +561,24 @@ footer{padding:26px 24px;font-size:13.5px;color:var(--ink2);background:var(--bg)
   #climate .mob-dots i{background:rgba(25,74,50,.22)}
   #climate .mob-dots i.on{background:#2b7552}
 
-  /* ===== Privacy: chip visual first, then airy single-column points ===== */
-  .arch-grid{gap:44px;margin-top:38px}
-  .engine-card{order:-1;padding:0}
-  .engine-top{flex-direction:column;text-align:center;gap:18px}
-  .chip-viz{width:168px;height:168px}
-  .engine-stat{text-align:center;width:100%;max-width:300px}
-  .engine-num{font-size:29px}
-  .engine-sub{font-size:14.5px;margin-top:8px}
-  .tiers{display:none}
-  .vault-pts{grid-template-columns:1fr;gap:24px}
-  .vault-pts>div{padding-top:16px}
-  .vault-pts b{font-size:17px;line-height:1.25;margin-bottom:5px}
-  .vault-pts span{font-size:15px;line-height:1.54}
+  /* ===== Privacy: unified soft cards matching climate & everyday ===== */
+  .priv-wrap{margin-top:28px;gap:14px}
+  .priv-chip{padding:22px 20px;border-radius:22px;gap:16px}
+  .priv-chip-l{gap:14px}
+  .priv-mark{width:42px;height:42px;border-radius:12px}
+  .priv-mark svg{height:19px}
+  .priv-chip h3{font-size:18px}
+  .priv-chip p{font-size:13.5px;margin-top:3px}
+  .priv-tiers{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}
+  .priv-tier{padding:10px 12px;border-radius:13px}
+  .priv-tier b{font-size:13px}
+  .priv-tier span{font-size:11.5px}
+  .priv-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;gap:12px;margin:0 -22px;padding:2px 22px 10px}
+  .priv-grid::-webkit-scrollbar{display:none}
+  .priv-grid .rv{opacity:1!important;transform:none!important}
+  .priv-card{flex:0 0 78vw;max-width:292px;scroll-snap-align:center;padding:22px 20px;gap:16px;border-radius:22px}
+  .priv-card b{font-size:17px}
+  .priv-card p{font-size:14px;line-height:1.5}
 
   /* ===== Mac Continuity: true widescreen Mac -> USB cable -> smaller real iPhone ===== */
   .mac-rig{flex-direction:row;align-items:flex-end;justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin:28px -22px 0;padding:8px 20px 20px}
@@ -745,7 +731,7 @@ footer{padding:26px 24px;font-size:13.5px;color:var(--ink2);background:var(--bg)
 
     <div class="cap-grid">
       <div class="cap-list rv" role="tablist" aria-label="Nile capabilities">
-        <button class="cap-item active" type="button" role="tab" aria-selected="true" data-cap="offline" data-label="Fully Offline · On-Device">
+        <button class="cap-item active" type="button" role="tab" aria-selected="true" data-cap="offline" data-mcap="Draft, translate, or chat with no signal.">
           <div class="cap-hd">
             <span class="cap-t"><span class="cap-tl">Works fully offline</span><span class="cap-ts">Offline</span></span>
             <span class="cap-tag">Offline</span>
@@ -753,7 +739,7 @@ footer{padding:26px 24px;font-size:13.5px;color:var(--ink2);background:var(--bg)
           <div class="cap-body"><div><p>Once downloaded, Nile needs no connection. Draft, translate, or chat anywhere without signal.</p></div></div>
         </button>
 
-        <button class="cap-item" type="button" role="tab" aria-selected="false" data-cap="slides" data-label="Live Split View · Slide Decks">
+        <button class="cap-item" type="button" role="tab" aria-selected="false" data-cap="slides" data-mcap="Turn rough notes into slide decks in split view.">
           <div class="cap-hd">
             <span class="cap-t"><span class="cap-tl">Decks, plans, and writing</span><span class="cap-ts">Decks</span></span>
             <span class="cap-tag">Offline</span>
@@ -761,15 +747,15 @@ footer{padding:26px 24px;font-size:13.5px;color:var(--ink2);background:var(--bg)
           <div class="cap-body"><div><p>Turn rough notes into clean slide decks in split view, then refine any slide by asking.</p></div></div>
         </button>
 
-        <button class="cap-item" type="button" role="tab" aria-selected="false" data-cap="projects" data-label="Projects · Live App Preview">
+        <button class="cap-item" type="button" role="tab" aria-selected="false" data-cap="projects" data-mcap="Build working tools with live preview and code.">
           <div class="cap-hd">
-            <span class="cap-t"><span class="cap-tl">Projects &amp; working mini apps</span><span class="cap-ts">Mini apps</span></span>
+            <span class="cap-t"><span class="cap-tl">Projects &amp; working mini apps</span><span class="cap-ts">Apps</span></span>
             <span class="cap-tag">Offline</span>
           </div>
           <div class="cap-body"><div><p>Build timers, trackers, and small tools right in chat with a live preview and code editor.</p></div></div>
         </button>
 
-        <button class="cap-item" type="button" role="tab" aria-selected="false" data-cap="image" data-label="On-Device Vision &amp; Image Gen">
+        <button class="cap-item" type="button" role="tab" aria-selected="false" data-cap="image" data-mcap="Generate images, ask about photos, or read PDFs.">
           <div class="cap-hd">
             <span class="cap-t"><span class="cap-tl">Images, photos, and PDFs</span><span class="cap-ts">Images</span></span>
             <span class="cap-tag">Offline</span>
@@ -777,7 +763,7 @@ footer{padding:26px 24px;font-size:13.5px;color:var(--ink2);background:var(--bg)
           <div class="cap-body"><div><p>Generate images, ask about your photos, or summarize PDFs right on your phone.</p></div></div>
         </button>
 
-        <button class="cap-item" type="button" role="tab" aria-selected="false" data-cap="memory" data-label="Local Memory · Ghost Mode Available">
+        <button class="cap-item" type="button" role="tab" aria-selected="false" data-cap="memory" data-mcap="Remembers your preferences, or open a private chat.">
           <div class="cap-hd">
             <span class="cap-t"><span class="cap-tl">Memory you control</span><span class="cap-ts">Memory</span></span>
             <span class="cap-tag">Offline</span>
@@ -785,7 +771,7 @@ footer{padding:26px 24px;font-size:13.5px;color:var(--ink2);background:var(--bg)
           <div class="cap-body"><div><p>Nile remembers your preferences across chats. Edit or clear anytime, or open a private chat.</p></div></div>
         </button>
 
-        <button class="cap-item" type="button" role="tab" aria-selected="false" data-cap="trip" data-label="Web Search · Opt-In Only">
+        <button class="cap-item" type="button" role="tab" aria-selected="false" data-cap="trip" data-mcap="Offline by default. Turn on web search anytime.">
           <div class="cap-hd">
             <span class="cap-t"><span class="cap-tl">Opt-in web search</span><span class="cap-ts">Web</span></span>
             <span class="cap-tag acc">Opt-in</span>
@@ -795,7 +781,6 @@ footer{padding:26px 24px;font-size:13.5px;color:var(--ink2);background:var(--bg)
       </div>
 
       <div class="cap-stage rv rv-m" id="cap-stage" style="--d:.12s">
-        <p class="cap-mob-desc" id="cap-mob-desc" aria-live="polite">Once downloaded, Nile needs no connection. Draft, translate, or chat anywhere without signal.</p>
         <div class="cap-dev-wrap">
           <div class="dev">
             <div class="app" id="cap-app" data-showcase="1">
@@ -809,6 +794,11 @@ footer{padding:26px 24px;font-size:13.5px;color:var(--ink2);background:var(--bg)
           </div>
         </div>
       </div>
+    </div>
+
+    <div class="cap-mob-wrap">
+      <div class="cap-mob-track" id="cap-mob-track" aria-label="Swipe through Nile capabilities"></div>
+      <div class="mob-dots" id="cap-mob-dots" aria-hidden="true"></div>
     </div>
   </div>
 </section>
@@ -1016,7 +1006,7 @@ footer{padding:26px 24px;font-size:13.5px;color:var(--ink2);background:var(--bg)
   </div>
 </section>
 
-<!-- ===== Unified Security Vault & On-Device Engine ===== -->
+<!-- ===== Privacy & On-Device Silicon ===== -->
 <section class="sec" id="privacy">
   <div class="inw">
     <div class="c">
@@ -1024,125 +1014,52 @@ footer{padding:26px 24px;font-size:13.5px;color:var(--ink2);background:var(--bg)
       <p class="rv" style="--d:.08s">No monthly server fees and no cloud history. Everything runs on your iPhone.</p>
     </div>
 
-    <div class="arch-grid">
-      <div class="vault-pts">
-        <div class="rv" style="--d:0s">
-          <b>Free, with no limits</b>
-          <span>No server bills to pass on. No subscription, no ads, no message caps.</span>
+    <div class="priv-wrap">
+      <div class="priv-chip rv" style="--d:.04s">
+        <div class="priv-chip-l">
+          <span class="priv-mark" aria-hidden="true"><svg viewBox="280 208 464 608"><path d="M326,770 V344 Q326,274 396,274 C556,274 468,750 628,750 Q698,750 698,680 V254" fill="none" stroke="#ffffff" stroke-width="84" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <div>
+            <h3>Runs on your chip.</h3>
+            <p>35B+ parameters, processed directly on your iPhone.</p>
+          </div>
         </div>
-        <div class="rv" style="--d:.06s">
-          <b>Encrypted on your device</b>
-          <span>Chats, memories, and photos stay encrypted on your iPhone, out of iCloud.</span>
-        </div>
-        <div class="rv" style="--d:.12s">
-          <b>Face ID &amp; private chats</b>
-          <span>Lock Nile with Face ID, or open a private chat that saves no history.</span>
-        </div>
-        <div class="rv" style="--d:.18s">
-          <b>No account, no trackers</b>
-          <span>No sign-up, no analytics, no tracking. Just open and start.</span>
+        <div class="priv-tiers">
+          <div class="priv-tier"><b>Balanced</b><span>Fast everyday replies</span></div>
+          <div class="priv-tier"><b>Pro</b><span>Deeper reasoning</span></div>
         </div>
       </div>
 
-      <div class="engine-card rv rv-m" style="--d:.12s">
-        <div class="engine-top viz">
-          <div class="chip-viz viz" role="img" aria-label="Apple Silicon die running Nile on-device">
-            <svg viewBox="0 0 220 220" fill="none">
-              <defs>
-                <radialGradient id="cg" cx="50%" cy="50%" r="50%">
-                  <stop offset="0%" stop-color="#7591b0" stop-opacity=".28"/>
-                  <stop offset="65%" stop-color="#7591b0" stop-opacity=".06"/>
-                  <stop offset="100%" stop-color="#7591b0" stop-opacity="0"/>
-                </radialGradient>
-                <linearGradient id="pkg" x1="20%" y1="0%" x2="85%" y2="100%">
-                  <stop offset="0%" stop-color="#2c3038"/>
-                  <stop offset="45%" stop-color="#17191e"/>
-                  <stop offset="100%" stop-color="#0b0c0f"/>
-                </linearGradient>
-                <linearGradient id="pkgRim" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="#ffffff" stop-opacity=".28"/>
-                  <stop offset="50%" stop-color="#7591b0" stop-opacity=".18"/>
-                  <stop offset="100%" stop-color="#ffffff" stop-opacity=".05"/>
-                </linearGradient>
-                <linearGradient id="die" x1="12%" y1="0%" x2="88%" y2="100%">
-                  <stop offset="0%" stop-color="#343a45"/>
-                  <stop offset="38%" stop-color="#1e222a"/>
-                  <stop offset="100%" stop-color="#111318"/>
-                </linearGradient>
-                <linearGradient id="dieRim" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="#a8bdd6" stop-opacity=".55"/>
-                  <stop offset="55%" stop-color="#7591b0" stop-opacity=".22"/>
-                  <stop offset="100%" stop-color="#ffffff" stop-opacity=".06"/>
-                </linearGradient>
-                <linearGradient id="nMark" x1="0%" y1="0%" x2="0%" y2="100%">
-                  <stop offset="0%" stop-color="#ffffff"/>
-                  <stop offset="100%" stop-color="#c6d2e0"/>
-                </linearGradient>
-                <filter id="chipSh" x="-25%" y="-20%" width="150%" height="160%">
-                  <feDropShadow dx="0" dy="16" stdDeviation="14" flood-color="#0f141e" flood-opacity=".28"/>
-                </filter>
-              </defs>
-
-              <!-- Ambient neural glow -->
-              <circle class="cglow" cx="110" cy="110" r="102" fill="url(#cg)"/>
-
-              <!-- Precision hairline substrate traces -->
-              <g stroke="#8e99aa" stroke-opacity=".34" stroke-width="1.2" stroke-linecap="round">
-                <path d="M74 14v24M86 10v28M98 14v24M110 8v30M122 14v24M134 10v28M146 14v24"/>
-                <path d="M74 182v24M86 182v28M98 182v24M110 182v30M122 182v24M134 182v28M146 182v24"/>
-                <path d="M14 74h24M10 86h28M14 98h24M8 110h30M14 122h24M10 134h28M14 146h24"/>
-                <path d="M182 74h24M182 86h28M182 98h24M182 110h30M182 122h24M182 134h28M182 146h24"/>
-              </g>
-              <!-- Subtle animated signal pulses -->
-              <g stroke="#3b4f66" stroke-width="1.6" stroke-linecap="round">
-                <path class="pulse" d="M110 8v30"/>
-                <path class="pulse p2" d="M212 110h-30"/>
-                <path class="pulse p3" d="M110 212v-30"/>
-                <path class="pulse p4" d="M8 110h30"/>
-              </g>
-
-              <!-- Outer space-black silicon package -->
-              <g filter="url(#chipSh)">
-                <rect x="38" y="38" width="144" height="144" rx="30" fill="url(#pkg)" stroke="url(#pkgRim)" stroke-width="1.2"/>
-              </g>
-              <!-- Subtle corner alignment dots -->
-              <g fill="#7591b0" fill-opacity=".35">
-                <circle cx="51" cy="51" r="1.4"/><circle cx="169" cy="51" r="1.4"/>
-                <circle cx="51" cy="169" r="1.4"/><circle cx="169" cy="169" r="1.4"/>
-              </g>
-
-              <!-- Inner metallic silicon die -->
-              <rect x="57" y="57" width="106" height="106" rx="20" fill="url(#die)" stroke="url(#dieRim)" stroke-width="1.1"/>
-              <!-- Top specular highlight line -->
-              <line x1="76" y1="58.5" x2="144" y2="58.5" stroke="#ffffff" stroke-opacity=".22" stroke-width="1" stroke-linecap="round"/>
-
-              <!-- Crisp laser-etched Nile N mark -->
-              <g transform="translate(110,101) scale(.072) translate(-512,-512)">
-                <path d="M326,770 V344 Q326,274 396,274 C556,274 468,750 628,750 Q698,750 698,680 V254" fill="none" stroke="url(#nMark)" stroke-width="78" stroke-linecap="round" stroke-linejoin="round"/>
-              </g>
-              <text x="110" y="144" text-anchor="middle" font-size="8.2" font-weight="600" letter-spacing="1.7" fill="#9ba7b8" font-family="Inter,-apple-system,sans-serif">APPLE SILICON</text>
-            </svg>
-          </div>
-
-          <div class="engine-stat">
-            <div class="engine-k">On-device intelligence</div>
-            <div class="engine-num">Runs on your chip.</div>
-            <div class="engine-sub">35B+ parameters, processed directly on your iPhone.</div>
-            <div class="engine-bar"><i></i></div>
-            <div class="engine-lbls"><span>Balanced</span><b>Pro</b></div>
+      <div class="priv-grid">
+        <div class="priv-card rv" style="--d:0s">
+          <span class="priv-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 12.2l1.8 1.8 3.6-4"/></svg></span>
+          <div>
+            <b>Free, with no limits</b>
+            <p>No server bills to pass on. No subscription, no ads, no message caps.</p>
           </div>
         </div>
-        <div class="tiers">
-          <div class="tier">
-            <b>Tailored to your iPhone</b>
-            <span>Automatically picks the right model size for your phone.</span>
+        <div class="priv-card rv" style="--d:.06s">
+          <span class="priv-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>
+          <div>
+            <b>Encrypted on your device</b>
+            <p>Chats, memories, and photos stay encrypted on your iPhone, out of iCloud.</p>
           </div>
-          <div class="tier">
-            <b>Balanced or Pro</b>
-            <span>Choose Balanced for speed, or Pro for deeper reasoning.</span>
+        </div>
+        <div class="priv-card rv" style="--d:.12s">
+          <span class="priv-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3H5a2 2 0 0 0-2 2v2M17 3h2a2 2 0 0 1 2 2v2M7 21H5a2 2 0 0 1-2-2v-2M17 21h2a2 2 0 0 0 2-2v-2"/><path d="M9 10v1M15 10v1M9.5 15a3.5 3.5 0 0 0 5 0"/></svg></span>
+          <div>
+            <b>Face ID &amp; private chats</b>
+            <p>Lock Nile with Face ID, or open a private chat that saves no history.</p>
+          </div>
+        </div>
+        <div class="priv-card rv" style="--d:.18s">
+          <span class="priv-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.6-3 8.5-7 10-4-1.5-7-5.4-7-10V6l7-3z"/><path d="M9.5 12.2l1.8 1.8 3.6-4"/></svg></span>
+          <div>
+            <b>No account, no trackers</b>
+            <p>No sign-up, no analytics, no tracking. Just open and start.</p>
           </div>
         </div>
       </div>
+      <div class="mob-dots" data-dots-for=".priv-grid" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
     </div>
   </div>
 </section>
@@ -1622,7 +1539,6 @@ window.NILE_SCENES={
 
     const capStage=document.querySelector('#cap-stage');
     const capApp=document.querySelector('#cap-app');
-    const capMobDesc=document.querySelector('#cap-mob-desc');
     const capBtns=[...document.querySelectorAll('.cap-item')];
     if(capApp && capStage && capBtns.length){
       capChat=new Chat(capApp,S.offline,{});
@@ -1631,7 +1547,6 @@ window.NILE_SCENES={
       let capStarted=false;
       const setCap=(btn,userClick)=>{
         capBtns.forEach(b=>{const on=b===btn;b.classList.toggle('active',on);b.setAttribute('aria-selected',on?'true':'false');});
-        if(capMobDesc){const p=btn.querySelector('.cap-body p');if(p)capMobDesc.textContent=p.textContent;}
         const key=btn.dataset.cap;
         const sc=S[key]||S.offline;
         capChat.scene=sc;
@@ -1647,6 +1562,72 @@ window.NILE_SCENES={
           if(capChat.vis && !capStarted){capStarted=true;capChat.loop(null,2100);}
         },{threshold:.2});
         capIO.observe(capStage);
+      }
+
+      /* Mobile swipeable phone carousel: swipe left to browse each capability */
+      const mobTrack=document.querySelector('#cap-mob-track');
+      const mobDotsEl=document.querySelector('#cap-mob-dots');
+      if(mobTrack && mobDotsEl){
+        const mobChats=[];
+        const mobStarted=[];
+        const mobSlides=[];
+        capBtns.forEach((btn,idx)=>{
+          const key=btn.dataset.cap;
+          const sc=S[key]||S.offline;
+          const title=(btn.querySelector('.cap-tl')||btn.querySelector('.cap-t')).textContent.trim();
+          const desc=btn.dataset.mcap||btn.querySelector('.cap-body p').textContent.trim();
+          const slide=el('div','cap-slide'+(idx===0?' on':''));
+          const dev=el('div','dev');
+          const appClone=capApp.cloneNode(true);
+          appClone.removeAttribute('id');
+          appClone.removeAttribute('data-showcase');
+          dev.appendChild(appClone);
+          slide.appendChild(dev);
+          slide.appendChild(el('h3')).textContent=title;
+          slide.appendChild(el('p')).textContent=desc;
+          mobTrack.appendChild(slide);
+          mobSlides.push(slide);
+          const dot=el('i',idx===0?'on':'');
+          dot.addEventListener('click',()=>slide.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'}));
+          mobDotsEl.appendChild(dot);
+          const mc=new Chat(appClone,sc,{});
+          mc.final();
+          chats.push(mc);
+          mobChats.push(mc);
+          mobStarted.push(false);
+        });
+        const mobDots=[...mobDotsEl.querySelectorAll('i')];
+        let activeIdx=0;
+        let inView=false;
+        const activateSlide=(idx)=>{
+          activeIdx=idx;
+          mobSlides.forEach((s,k)=>s.classList.toggle('on',k===idx));
+          mobDots.forEach((d,k)=>d.classList.toggle('on',k===idx));
+          if(frozen||reduce||!inView)return;
+          mobChats.forEach((mc,k)=>{
+            mc.vis=(k===idx);
+            if(k===idx && !mobStarted[k]){mobStarted[k]=true;mc.loop(null,1800);}
+          });
+        };
+        const syncMob=()=>{
+          const mid=mobTrack.scrollLeft+mobTrack.clientWidth/2;
+          let best=0,bestD=1e9;
+          mobSlides.forEach((s,k)=>{
+            const d=Math.abs((s.offsetLeft+s.offsetWidth/2)-mid);
+            if(d<bestD){bestD=d;best=k;}
+          });
+          if(best!==activeIdx)activateSlide(best);
+        };
+        mobTrack.addEventListener('scroll',syncMob,{passive:true});
+        if(!reduce && 'IntersectionObserver' in window){
+          const mIO=new IntersectionObserver(es=>{
+            if(frozen)return;
+            inView=es[0].isIntersecting;
+            if(inView)activateSlide(activeIdx);
+            else mobChats.forEach(mc=>mc.vis=false);
+          },{threshold:.2});
+          mIO.observe(mobTrack);
+        }
       }
     }
 
@@ -1779,7 +1760,7 @@ window.NILE_SCENES={
     document.querySelectorAll('[data-par]').forEach(p=>{p.style.transform='none';});
     const hero=document.querySelector('.hero');if(hero)hero.style.setProperty('--hp','0');
     chats.forEach(c=>{c.vis=false;c.final();});
-    document.querySelectorAll('[data-scene],#cap-app').forEach(r=>{r.style.opacity=1;});
+    document.querySelectorAll('[data-scene],#cap-app,.cap-slide .app').forEach(r=>{r.style.opacity=1;});
   };
   window.__nileChats=chats;
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
