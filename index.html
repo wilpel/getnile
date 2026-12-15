@@ -1,0 +1,385 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nile. Private AI on your phone.</title>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#16181c;--mute:#63666d;--river:#3f6b78;--paper:#faf9f6;--sand:#f1eee8;--line:#e2ded6}
+*{box-sizing:border-box;margin:0;padding:0}html{-webkit-font-smoothing:antialiased}
+body{font-family:"Geist",-apple-system,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--paper);overflow-x:hidden}
+a{color:inherit;text-decoration:none;cursor:pointer}img{display:block}
+.wrap{max-width:1240px;margin:0 auto;padding:0 40px}
+header{position:sticky;top:0;z-index:10;background:rgba(250,249,246,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.navin{height:64px;display:flex;align-items:center;justify-content:space-between}
+.wm{display:inline-flex;align-items:center;gap:9px;font-size:21px;font-weight:500;letter-spacing:-.03em}
+.wm .mk{width:17px;height:21px;color:var(--ink)}
+.links{display:flex;gap:36px;font-size:14px;color:#3c3f45}
+.dl{font-size:14px;font-weight:500;background:var(--ink);color:#fff;padding:9px 18px;border-radius:8px}
+.badge{display:inline-flex;align-items:center;gap:10px;background:#000;color:#fff;border-radius:9px;padding:8px 18px 8px 14px;line-height:1.05}
+.badge span{display:flex;flex-direction:column;font-size:19px;font-weight:500;letter-spacing:-.01em}.badge small{font-size:9.5px;font-weight:400}
+h1,h2{font-weight:500}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;overflow:hidden}
+.hero h1{font-size:92px;line-height:.98;letter-spacing:-.045em;margin-bottom:28px}
+.hero h1 .dot{color:var(--river)}
+.hero .sub{font-size:21px;line-height:1.5;color:var(--mute);max-width:470px;margin-bottom:36px}
+.hero .hs{padding:72px 0 40px}
+.hright{position:relative;height:760px;display:flex;justify-content:center;align-items:flex-start;padding-top:44px}
+.hright svg.curve{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hright .dev{position:relative;z-index:1}
+.dev{--w:360px;width:var(--w);background:#0b0b0c;border-radius:calc(var(--w)*.14);padding:calc(var(--w)*.028);box-shadow:0 0 0 2px #3a3a3c inset,0 30px 60px -34px rgba(20,24,30,.35)}
+.dev img{width:100%;aspect-ratio:1320/2868;object-fit:cover;border-radius:calc(var(--w)*.115)}
+.dev.xl{--w:350px}
+.sec{padding:112px 0 0}
+.head{display:grid;grid-template-columns:300px 1fr;gap:40px;border-top:1px solid var(--line);padding-top:24px;margin-bottom:64px}
+.k{font-family:"Geist Mono",ui-monospace,monospace;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--river);padding-top:10px}
+.head h2{font-size:68px;line-height:1.0;letter-spacing:-.04em}
+.head p{font-size:21px;line-height:1.5;color:var(--mute);margin-top:20px;max-width:600px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.tile{position:relative;background:var(--sand);border-radius:20px;height:640px;overflow:hidden}
+.tile .t{position:absolute;left:44px;top:40px;right:44px;z-index:2}
+.tile h3{font-size:36px;font-weight:500;letter-spacing:-.03em;margin-bottom:10px}
+.tile p{font-size:18px;line-height:1.45;color:var(--mute);max-width:420px}
+.tile .crop{position:absolute;left:50%;transform:translateX(-50%);top:230px}
+.crop{overflow:hidden}.crop.lg{height:410px}
+.free{background:var(--sand);margin-top:112px;padding:96px 0}
+.free .in{display:grid;grid-template-columns:300px 1fr;gap:40px;border-top:1px solid #ddd8ce;padding-top:28px}
+.free h2{font-size:76px;line-height:1.0;letter-spacing:-.045em}
+.free p{font-size:21px;color:var(--mute);margin-top:18px}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.trio .tile{height:620px}
+.trio .tile h3{font-size:32px}
+.trio .t{left:36px;right:36px;top:36px}
+.trio .tile p{font-size:17px}
+.trio .tile .crop{top:220px;height:400px}
+/* connect */
+.connect{background:var(--ink);color:#f4f2ee;margin-top:120px;padding:110px 0 100px}
+.connect .head{border-top-color:#2e3138}
+.connect h2{color:#fff}
+.connect .head p{color:#a4a7ae}
+.rigw{margin:30px auto 0;width:1000px;height:560px;position:relative}
+.rig{position:relative;width:1000px;height:560px}
+.laptop{position:absolute;left:0;top:20px;width:760px}
+.lid{background:#26282c;border-radius:20px 20px 0 0;padding:14px 14px 12px;box-shadow:0 0 0 1.5px #4a4d53 inset}
+.scr{background:#000;border-radius:7px;height:418px;overflow:hidden;color:#f5f5f7;font-size:13px;position:relative}
+.cam{position:absolute;left:50%;top:6px;width:6px;height:6px;border-radius:50%;background:#2c2c2e;transform:translateX(-50%)}
+.base{height:16px;margin:0 -54px;background:#b9bcc1;border-radius:0 0 18px 18px;position:relative}
+.base:before{content:"";position:absolute;left:50%;top:0;width:150px;height:7px;background:#9a9da3;border-radius:0 0 9px 9px;transform:translateX(-50%)}
+.ui{display:flex;height:100%;padding-top:18px}
+.ui aside{width:178px;background:#0e0e10;border-right:1px solid #1c1c1e;padding:16px 10px}
+.ui .tabs{display:flex;gap:2px;font-size:11px;color:#8e8e93;margin-bottom:12px}.ui .tabs span{padding:4px 8px;border-radius:6px}.ui .tabs .on{background:#2c2c2e;color:#fff}
+.ui .th{padding:7px 10px;color:#aeaeb2;font-size:12px;border-radius:7px}.ui .th.on{background:#1c1c1e;color:#fff}
+.ui main{flex:1;padding:22px 34px;position:relative;line-height:1.5}
+.ui .top{position:absolute;right:16px;top:0;font-size:10.5px;color:#8e8e93;display:flex;align-items:center;gap:6px}
+.ui .top i{width:6px;height:6px;border-radius:50%;background:#7fb0bd}
+.me{margin-left:auto;width:fit-content;background:#1c1c1e;border-radius:14px;padding:8px 14px;margin-bottom:16px;max-width:70%}
+.ai b{display:block;margin-bottom:6px}.ai ul{padding-left:18px;color:#d1d1d6}
+.cmp{position:absolute;left:34px;right:34px;bottom:18px;border-radius:14px;background:#1c1c1e;padding:11px 14px;color:#636366}
+.cable{position:absolute;left:0;top:0;width:1000px;height:560px;overflow:visible}
+.ph{position:absolute;left:830px;top:96px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:70px;border-top:1px solid #2e3138;padding-top:28px}
+.steps b{display:block;font-size:20px;font-weight:500;margin-bottom:6px}.steps span{font-size:16px;line-height:1.5;color:#a4a7ae;display:block;max-width:320px}
+.steps .n{font-family:"Geist Mono",monospace;font-size:12px;color:#7fb0bd;display:block;margin-bottom:14px}
+.details{padding:120px 0 0}
+.dgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:28px}
+.dgrid div{border-top:2px solid var(--ink);padding-top:18px}
+.dgrid b{display:block;font-size:26px;font-weight:500;letter-spacing:-.03em;margin-bottom:8px}
+.dgrid span{font-size:15px;line-height:1.5;color:var(--mute);display:block}
+.cta{margin:120px 0 120px;background:var(--sand);border-radius:24px;padding:90px 40px;text-align:center}
+.cta h2{font-size:64px;line-height:1.02;letter-spacing:-.04em;margin-bottom:16px}
+.cta p{font-size:20px;color:var(--mute);margin-bottom:34px}
+footer{border-top:1px solid var(--line);padding:30px 0;font-size:13px;color:var(--mute)}
+.fin{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}.fin .fl{display:flex;gap:26px}
+@media(max-width:600px){
+ .wrap{padding:0 22px}.links{display:none}.navin{height:58px}
+ .hero{grid-template-columns:1fr;gap:10px}
+ .hero .hs{padding:44px 0 0}
+ .hero h1{font-size:50px}.hero .sub{font-size:17.5px;margin-bottom:26px}
+ .hright{height:500px;padding-top:40px}.dev.xl{--w:260px}
+ .sec{padding-top:72px}.head,.free .in{grid-template-columns:1fr;gap:14px;margin-bottom:36px}
+ .head h2{font-size:40px}.head p{font-size:17.5px;margin-top:12px}
+ .split,.trio{grid-template-columns:1fr}
+ .tile,.trio .tile{height:540px;border-radius:16px}.tile .t,.trio .t{left:26px;right:26px;top:26px}
+ .tile h3,.trio .tile h3{font-size:28px}.tile p,.trio .tile p{font-size:16px}
+ .tile .crop,.trio .tile .crop{top:190px}
+ .dev.lg,.trio .dev.lg{--w:240px}
+ .free{margin-top:72px;padding:70px 0}.free h2{font-size:44px}.free p{font-size:17.5px}
+ .connect{margin-top:72px;padding:70px 0 64px}
+ .rigw{width:346px;height:194px;margin-top:10px}.rigw .rig{zoom:.346}
+ .steps{grid-template-columns:1fr;gap:24px;margin-top:36px}
+ .details{padding-top:72px}.dgrid{grid-template-columns:1fr 1fr;gap:28px 20px}
+ .cta{margin:72px 0;padding:56px 24px;border-radius:18px}.cta h2{font-size:36px}
+}
+
+
+/* ===== app screen (matches the real Nile app) ===== */
+.app{position:relative;width:100%;aspect-ratio:1206/2622;background:#000;border-radius:calc(var(--w)*.115);overflow:hidden;container-type:inline-size;color:#fff;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue","Geist",sans-serif;letter-spacing:-.01em;text-align:left}
+.app img{aspect-ratio:auto;object-fit:fill;border-radius:0}
+.app img.ct{display:block;width:100%;height:auto}
+.app img.cb{display:block;position:absolute;left:0;bottom:0;width:100%;z-index:5}
+.ch{position:absolute;left:0;right:0;top:13.16%;bottom:17.05%;overflow:hidden;font-size:4.15cqw;line-height:1.3}
+.apad{padding:6cqw 4.1cqw 0 4.15cqw}
+.apad.fade,.ch.fade{opacity:0;transition:opacity .5s}
+.uwrap{display:flex;flex-direction:column;align-items:flex-end;margin-right:-.1cqw;opacity:0;transform:translateY(1.4cqw) scale(.97);transition:opacity .3s,transform .3s}
+.uwrap.on{opacity:1;transform:none}
+.ub{background:#202023;color:#f2f2f4;border-radius:3.9cqw;padding:1.9cqw 3.9cqw 2.1cqw;max-width:84%;font-size:4.15cqw;line-height:1.3}
+.ue{display:flex;align-items:center;justify-content:flex-end;margin-top:2.2cqw;height:4cqw;opacity:0;transition:opacity .3s}
+.ue.on{opacity:1}
+.ue img{height:4cqw;width:auto;display:block}
+.thk{margin-top:6.5cqw;color:#8a8a90}
+.thk .tl{display:flex;align-items:center;gap:1.6cqw;font-size:3.55cqw;color:#8a8a90;height:4.6cqw}
+.thk .tl .cv{font-size:3cqw;opacity:.8}
+.star{width:3.6cqw;height:3.6cqw;color:#bdbdc2;animation:spin 2.4s linear infinite;flex:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+.thk .rs{margin-top:2cqw;padding-left:3cqw;border-left:.35cqw solid #3a3a3e;color:#8e8e93;font-size:3.5cqw;line-height:1.38;overflow:hidden;transition:max-height .45s ease,opacity .35s,margin .45s}
+.thk .rs .tk{opacity:0;white-space:pre-wrap}.thk .rs .tk.on{opacity:1}
+.thk.coll .rs{max-height:0!important;opacity:0;margin-top:0}
+.thk.hide{display:none}
+.done{margin-top:6.5cqw;color:#7a7a82;font-size:3.3cqw;white-space:nowrap;letter-spacing:-.015em;opacity:0;transition:opacity .35s;display:none}
+.done.on{display:block;opacity:1}
+.ar{margin-top:2.6cqw;color:#fff;font-size:4.15cqw;line-height:1.62;min-height:0}
+.ar .tk{opacity:0;white-space:pre-wrap;transition:opacity .14s}.ar .tk.on{opacity:1}
+.ai{margin-top:2.6cqw;height:4.3cqw;opacity:0;transition:opacity .35s}
+.ai img{height:4.3cqw;width:auto;display:block}
+.ai.on{opacity:1}
+/* empty state */
+.emp{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-bottom:8cqw;transition:opacity .4s}
+.emp.off{opacity:0;pointer-events:none}
+.emp h4{font-weight:600;font-size:6.1cqw;letter-spacing:-.02em;color:#f5f5f7;margin-bottom:5.5cqw}
+.emp .pg{display:grid;grid-template-columns:1fr 1fr;gap:2.4cqw;width:84%}
+.emp .pl{display:flex;align-items:center;gap:2.4cqw;background:#1c1c1e;border-radius:3.6cqw;padding:3cqw 3.2cqw;font-size:3.9cqw;color:#f2f2f4;white-space:nowrap}
+.emp .pl svg{width:4cqw;height:4cqw;color:#8e8e93;flex:none}
+/* tool card */
+.tc{display:flex;align-items:center;gap:3cqw;margin-top:3cqw;background:#1c1c1e;border-radius:4cqw;padding:2.6cqw 3cqw;opacity:0;transform:translateY(1.2cqw);transition:opacity .35s,transform .35s}
+.tc.on{opacity:1;transform:none}
+.tc .ti{width:10cqw;height:10cqw;border-radius:2.4cqw;background:#2a2a2d;flex:none;display:flex;align-items:flex-end;justify-content:center;padding-bottom:3cqw}
+.tc .ti i{display:block;width:4cqw;height:.8cqw;border-radius:1cqw;background:#7f9cd0}
+.tc b{display:block;font-weight:500;font-size:3.9cqw;color:#fff}
+.tc small{display:block;color:#7a7a82;font-size:3.5cqw;margin-top:.3cqw}
+/* split view */
+.sv{position:absolute;left:0;right:0;top:13.16%;bottom:17.05%;background:#000;opacity:0;transform:translateY(3cqw);transition:opacity .5s,transform .5s;pointer-events:none}
+.sv.on{opacity:1;transform:none}
+.svh{display:flex;align-items:center;height:9cqw;padding:0 3.2cqw;font-size:3.5cqw;color:#d0d0d4;gap:1.8cqw}
+.svh .bd{width:2cqw;height:2cqw;border-radius:50%;background:#5b7fd0}
+.svh .nm{font-weight:600;color:#e6e6ea}
+.svh .sep{color:#6c6c72}
+.svh .th{color:#8a8a90}
+.svh .pg{margin-left:auto;color:#8a8a90;font-variant-numeric:tabular-nums}
+.svh .x{width:6.4cqw;height:6.4cqw;border-radius:50%;background:#1c1c1e;color:#8e8e93;display:flex;align-items:center;justify-content:center;font-size:3.6cqw;margin-left:1.5cqw}
+.slw{position:relative;margin:1.2cqw 2.9cqw 0;height:66.6cqw;border-radius:4cqw;overflow:hidden;background:radial-gradient(120% 110% at 100% 0%,#1c2436 0%,#171c29 40%,#14151b 100%)}
+.sl{position:absolute;inset:0;opacity:0;transition:opacity .45s;color:#fff}
+.sl.on{opacity:1}
+.sl .cnt{position:absolute;right:3.6cqw;top:3cqw;font-family:"Geist Mono",ui-monospace,monospace;font-size:3cqw;color:#8a93a8;letter-spacing:.05em}
+.sl .in{position:absolute;left:5.4cqw;right:5cqw;top:50%;transform:translateY(-50%)}
+.sl h5{font-weight:600;font-size:5.6cqw;letter-spacing:-.02em;line-height:1.1}
+.sl .bar{width:7cqw;height:1cqw;border-radius:1cqw;background:#507feb;margin-bottom:3.2cqw}
+.sl ul{list-style:none;margin-top:2.6cqw}
+.sl li{position:relative;padding-left:3.6cqw;font-size:3.7cqw;line-height:1.55;color:#d6d8de}
+.sl li:before{content:"";position:absolute;left:.4cqw;top:2.4cqw;width:1.2cqw;height:1.2cqw;border-radius:50%;background:#507feb}
+.sl .grid4{display:grid;grid-template-columns:1fr 1fr;gap:2.2cqw;margin-top:4cqw}
+.sl .grid4 span{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.07);border-radius:2.4cqw;padding:2.6cqw 3cqw;font-size:3.7cqw;color:#e4e6ec}
+.sl .flow{display:flex;align-items:center;gap:1.6cqw;margin-top:4.5cqw;font-size:3.3cqw;color:#d6d8de}
+.sl .flow span{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.07);border-radius:2cqw;padding:2cqw 2.2cqw;white-space:nowrap}
+.sl .flow i{font-style:normal;color:#507feb}
+.sl .q{position:relative;padding-left:4.5cqw;font-size:4.1cqw;font-style:italic;color:#e6e8ee;line-height:1.4}
+.sl .q:before{content:"";position:absolute;left:0;top:-1cqw;bottom:-1cqw;width:.9cqw;border-radius:1cqw;background:#507feb}
+.svn{display:flex;align-items:center;justify-content:center;height:9cqw;position:relative;color:#4a4a4e;font-size:4.4cqw}
+.svn .dots{display:flex;gap:1.8cqw;align-items:center}
+.svn .dots i{width:1.5cqw;height:1.5cqw;border-radius:50%;background:#3a3a3e;transition:all .3s}
+.svn .dots i.on{width:4.6cqw;border-radius:1cqw;background:#f2f2f4}
+.svn .cl{position:absolute;left:5cqw}.svn .cr{position:absolute;right:5cqw}
+.svb{position:relative;height:1px;background:#1c1c1e;margin-top:3.4cqw}
+.svb:before{content:"";position:absolute;left:50%;top:-3cqw;width:9cqw;height:1.2cqw;border-radius:1cqw;background:#3a3a3e;transform:translateX(-50%)}
+.svc{position:absolute;left:0;right:0;top:92.7cqw;bottom:0;overflow:hidden}
+.svc .apad{padding-top:4.5cqw}
+.svc .done,.svc .thk{margin-top:5cqw}
+@media (prefers-reduced-motion: reduce){.star{animation:none}.uwrap,.ue,.done,.ai,.tc,.sv,.sl,.emp{transition:none}}
+
+/* slides stage */
+.slstage{display:flex;justify-content:center;padding:10px 0 0}
+.slstage .dev{--w:360px}
+
+/* mac mirror */
+.mwrap{display:flex;justify-content:flex-end;margin-bottom:18px}
+.mub{background:#202023;color:#f2f2f4;border-radius:14px;padding:8px 14px;max-width:70%}
+.mth{color:#7a7a82;font-size:11.5px;margin-bottom:8px}
+.mai{color:#fff;line-height:1.55}.mai b{display:block;font-weight:500;margin-bottom:4px}.mai ul{padding-left:18px;color:#f0f0f2}
+.mic{margin-top:10px}.mic img{height:13px;width:auto;opacity:.9}
+.cmp{bottom:30px!important;background:#19191a!important;border:1px solid #2f2f30;border-radius:18px!important;padding:12px 12px 10px 16px!important;color:#56565a!important}
+.cph{display:block;font-size:14px;margin-bottom:10px}
+.cpr{display:flex;align-items:center;gap:8px}
+.cc{width:28px;height:28px;border-radius:50%;border:1px solid #2f2f30;display:flex;align-items:center;justify-content:center;color:#8a8a90;font-size:16px}
+.cc.gl{color:#7f93b8;border-color:#3a465c}
+.cm{border:1px solid #3a465c;color:#7f93b8;border-radius:14px;padding:5px 12px;font-size:12.5px}
+.cmic{margin-left:auto;width:30px;height:30px;border-radius:50%;background:#f2f2f4;color:#111;display:flex;align-items:center;justify-content:center;font-size:15px}
+.cft{position:absolute;left:0;right:0;bottom:10px;text-align:center;font-size:9.5px;color:#343439}
+</style></head><body>
+<header><div class="wrap navin"><a class="wm"><svg class="mk" viewBox="260 220 510 590" aria-hidden="true"><path d="M326,770 V344 Q326,274 396,274 C556,274 468,750 628,750 Q698,750 698,680 V254" fill="none" stroke="currentColor" stroke-width="82" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Nile.</span></a><div class="links"><a>Features</a><a>Connect to Mac</a><a>Details</a></div><a class="dl">Download</a></div></header>
+
+<section class="wrap hero"><div class="hs"><h1>Runs on<br>your phone<span class="dot">.</span></h1>
+<p class="sub">A private AI assistant that lives on your phone, not in the cloud. Free, offline, no account.</p><a class="badge"><svg viewBox="0 0 384 512" width="17" height="21" fill="currentColor"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg><span><small>Download on the</small>App Store</span></a></div>
+<div class="hright"><svg class="curve" viewBox="0 0 560 760" preserveAspectRatio="none"><path d="M150 800 V330 Q150 250 230 250 C400 250 290 610 460 610 Q540 610 540 530 V-20" fill="none" stroke="#e5e0d7" stroke-width="58" stroke-linecap="round"/></svg>
+<div class="dev xl live"><div class="app" id="heroapp">
+ <img class="ct" src="assets/app-top.png" alt="">
+ <div class="ch" id="herochat">
+  <div class="emp" id="emp"><h4>Good afternoon, William</h4><div class="pg">
+   <div class="pl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5.9 1.2 1 1.9h5c.1-.7.4-1.4 1-1.9A6 6 0 0 0 12 3z"/></svg>Brainstorm ideas</div>
+   <div class="pl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19z"/></svg>Help me write</div>
+   <div class="pl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M5 17l.7 1.8L7.5 19.5l-1.8.7L5 22l-.7-1.8L2.5 19.5l1.8-.7z"/></svg>Create an image</div>
+   <div class="pl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.3 3 14.7 0 18M12 3c-3 3.3-3 14.7 0 18"/></svg>Search the web</div>
+  </div></div>
+  <div class="apad" id="hpad" style="opacity:0">
+   <div class="uwrap" id="hub"><div class="ub">What's my name?</div><div class="ue" id="hue"><img src="assets/app-ue.png" alt=""></div></div>
+   <div class="thk hide" id="hth"><div class="tl"><svg class="star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 2.5v19M2.5 12h19M5.3 5.3l13.4 13.4M18.7 5.3L5.3 18.7"/></svg><span>Thinking…</span><span class="cv">⌄</span></div><div class="rs" id="hrs"></div></div>
+   <div class="done" id="hdone">Thought for 1.0s · Searched memories for "user name" · 1 hit ›</div>
+   <div class="ar" id="har"></div>
+   <div class="ai" id="hai"><img src="assets/app-aic3.png" alt=""></div>
+  </div>
+ </div>
+ <img class="cb" src="assets/app-bottom.png" alt="">
+</div></div>
+</div></section>
+
+<section class="wrap sec"><div class="head"><div class="k">01 / Private</div><div><h2>Nothing leaves<br>your phone.</h2><p>Your chats, memories and images stay on your device. No account, and nothing is collected.</p></div></div>
+<div class="split">
+<div class="tile"><div class="t"><h3>Private memory</h3><p>Nile remembers what matters to you, and you can see and edit every memory.</p></div><div class="crop lg"><div class="dev lg"><img src="assets/memory.png" alt=""></div></div></div>
+<div class="tile"><div class="t"><h3>Works offline</h3><p>No signal, no problem. Fast for quick answers, Deep when it deserves real thought.</p></div><div class="crop lg"><div class="dev lg"><img src="assets/deep.png" alt=""></div></div></div>
+</div></section>
+
+<section class="free"><div class="wrap"><div class="in"><div class="k">02 / Free</div><div><h2>Free, with no<br>subscription.</h2><p>No plans, no limits, no ads.</p></div></div></div></section>
+
+<section class="wrap sec"><div class="head"><div class="k">03 / Features</div><div><h2>A capable assistant,<br>right in your pocket.</h2></div></div>
+<div class="trio">
+<div class="tile"><div class="t"><h3>Projects</h3><p>Write, plan and build small apps. Everything stays together, on your phone.</p></div><div class="crop lg"><div class="dev lg"><img src="assets/proj-home.png" alt=""></div></div></div>
+<div class="tile"><div class="t"><h3>Gets things done</h3><p>Ask for a reminder or an event and it appears right in the chat.</p></div><div class="crop lg"><div class="dev lg"><img src="assets/actions.png" alt=""></div></div></div>
+<div class="tile"><div class="t"><h3>Makes images</h3><p>Describe it and Nile paints it on your phone. Nothing is uploaded.</p></div><div class="crop lg"><div class="dev lg"><img src="assets/imagegen.png" alt=""></div></div></div>
+</div></section>
+
+<section class="wrap sec" id="slides"><div class="head"><div class="k">04 / Slides</div><div><h2>Makes slides,<br>right on your phone.</h2><p>Ask for a deck and Nile builds it slide by slide, shown next to the chat. It all happens on your phone.</p></div></div>
+<div class="slstage"><div class="dev lg live"><div class="app" id="slidesapp">
+ <img class="ct" src="assets/app-top.png" alt="">
+ <div class="ch" id="schat">
+  <div class="apad">
+   <div class="uwrap" id="sub"><div class="ub">Create a slide deck on how you work</div><div class="ue" id="sue"><img src="assets/app-ue.png" alt=""></div></div>
+   <div class="thk hide" id="sth"><div class="tl"><svg class="star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 2.5v19M2.5 12h19M5.3 5.3l13.4 13.4M18.7 5.3L5.3 18.7"/></svg><span>Thinking…</span><span class="cv">⌄</span></div><div class="rs" id="srs"></div></div>
+  </div>
+ </div>
+ <div class="sv" id="sv">
+  <div class="svh"><span class="bd"></span><span class="nm">Building</span><span class="sep">•</span><span class="th">Obsidian</span><span class="pg" id="spg">1 / 1</span><span class="x">✕</span></div>
+  <div class="slw" id="slw">
+   <div class="sl on" data-i="0"><span class="cnt">01 / 01</span><div class="in"><div class="bar"></div><h5>How I Work</h5></div></div>
+   <div class="sl" data-i="1"><span class="cnt">02 / 02</span><div class="in"><h5>On-Device &amp; Private</h5><ul><li>Everything runs locally on your device</li><li>No data sent to external servers</li><li>Your files, memories, and chats stay private</li></ul></div></div>
+   <div class="sl" data-i="2"><span class="cnt">03 / 03</span><div class="in"><h5>Tool Categories</h5><div class="grid4"><span>Skills</span><span>Files</span><span>Media</span><span>Context</span></div></div></div>
+   <div class="sl" data-i="3"><span class="cnt">04 / 04</span><div class="in"><h5>Workflow Example</h5><div class="flow"><span>Ask</span><i>→</i><span>Think</span><i>→</i><span>Use tools</span><i>→</i><span>Answer</span></div></div></div>
+   <div class="sl" data-i="4"><span class="cnt">05 / 05</span><div class="in"><h5 style="margin-bottom:6cqw">Design Philosophy</h5><div class="q">“Brief reasoning, short replies, ask only when a topic needs it.”</div></div></div>
+  </div>
+  <div class="svn"><span class="cl">‹</span><span class="dots" id="sdots"><i class="on"></i><i></i><i></i><i></i><i></i></span><span class="cr">›</span></div>
+  <div class="svb"></div>
+  <div class="svc"><div class="apad">
+   <div class="uwrap on"><div class="ub">Create a slide deck on how you work</div><div class="ue on" style="justify-content:flex-end"><img src="assets/app-aic.png" alt="" style="height:3.6cqw"></div></div>
+   <div class="done on">Thought for 11.9s ›</div>
+   <div class="tc on" id="stc"><span class="ti"><i></i></span><div><b id="stt">How I Work</b><small>Updating in split view…</small></div></div>
+  </div></div>
+ </div>
+ <img class="cb" src="assets/app-bottom.png" alt="">
+</div></div></div></section>
+
+<section class="connect" id="connect"><div class="wrap"><div class="head"><div class="k">05 / Nile for Mac</div><div><h2>Your phone, plugged<br>into your Mac.</h2><p>Connect your phone with a USB cable and use its AI on a bigger screen. It still runs on your phone, so it stays private and works offline.</p></div></div>
+<div class="rigw"><div class="rig">
+<div class="laptop"><div class="lid"><div class="scr"><i class="cam"></i><div class="ui"><aside><div class="tabs"><span class="on">Chats</span><span>Projects</span><span>Memories</span></div><div class="th on">Kyoto trip</div><div class="th">Pomodoro app</div><div class="th">Weekly plan</div><div class="th">Garden ideas</div><div class="th">Reading list</div></aside><main><div class="top"><i></i>Connected by cable</div><div class="mwrap"><div class="mub">Turn my Kyoto notes into a packing list.</div></div><div class="mth">Thought for 2.4s · Searched memories for "Kyoto" · 3 hits ›</div><div class="mai"><b>Packing list, 5 days in Kyoto</b><ul><li>Light rain jacket for the afternoons</li><li>Comfortable shoes for the temple paths</li><li>Rail pass and a portable charger</li><li>A small gift for your hosts</li></ul></div><div class="mic"><img src="assets/app-aic3.png" alt=""></div><div class="cmp"><span class="cph">Ask anything</span><div class="cpr"><span class="cc">+</span><span class="cc gl">◎</span><span class="cm">Medium</span><span class="cmic">↑</span></div></div><div class="cft">Private on-device AI · Responses can be inaccurate.</div></main></div></div></div><div class="base"></div></div>
+<svg class="cable" viewBox="0 0 1000 560"><path d="M915 462 C915 520 880 502 850 489 C835 482 825 477 810 474" fill="none" stroke="#9a9da3" stroke-width="9" stroke-linecap="round"/><path d="M915 462 C915 520 880 502 850 489 C835 482 825 477 810 474" fill="none" stroke="#ece9e3" stroke-width="6" stroke-linecap="round"/></svg>
+<div class="ph"><div class="dev"><div class="app" class="miniapp">
+ <img class="ct" src="assets/app-top.png" alt="">
+ <div class="ch">
+  <div class="emp off"><h4>Good afternoon, William</h4><div class="pg">
+   <div class="pl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5.9 1.2 1 1.9h5c.1-.7.4-1.4 1-1.9A6 6 0 0 0 12 3z"/></svg>Brainstorm ideas</div>
+   <div class="pl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19z"/></svg>Help me write</div>
+   <div class="pl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M5 17l.7 1.8L7.5 19.5l-1.8.7L5 22l-.7-1.8L2.5 19.5l1.8-.7z"/></svg>Create an image</div>
+   <div class="pl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.3 3 14.7 0 18M12 3c-3 3.3-3 14.7 0 18"/></svg>Search the web</div>
+  </div></div>
+  <div class="apad">
+   <div class="uwrap on"><div class="ub">What's my name?</div><div class="ue on"><img src="assets/app-ue.png" alt=""></div></div>
+   <div class="thk hide"><div class="tl"><svg class="star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 2.5v19M2.5 12h19M5.3 5.3l13.4 13.4M18.7 5.3L5.3 18.7"/></svg><span>Thinking…</span><span class="cv">⌄</span></div><div class="rs"></div></div>
+   <div class="done on">Thought for 1.0s · Searched memories for "user name" · 1 hit ›</div>
+   <div class="ar">Your saved name is William. I keep it in memory on your phone, so I can use it whenever you ask.</div>
+   <div class="ai on"><img src="assets/app-aic3.png" alt=""></div>
+  </div>
+ </div>
+ <img class="cb" src="assets/app-bottom.png" alt="">
+</div></div></div></div></div>
+<div class="steps"><div><span class="n">01</span><b>Plug in</b><span>Connect your phone to your Mac with a USB cable.</span></div><div><span class="n">02</span><b>Open Nile for Mac</b><span>It finds your phone on its own. No Wi‑Fi needed.</span></div><div><span class="n">03</span><b>Keep going</b><span>Pick up your chats and projects, typed on a full keyboard.</span></div></div>
+</div></section>
+
+<section class="wrap details"><div class="head"><div class="k">06 / Details</div><div><h2>Good to know.</h2></div></div>
+<div class="dgrid">
+<div><b>iOS 17+</b><span>For your phone. More memory runs larger models.</span></div>
+<div><b>macOS 13+</b><span>For Nile for Mac, connected with a USB cable.</span></div>
+<div><b>Offline</b><span>Works without internet after the first model download.</span></div>
+<div><b>Private</b><span>No account. No data collected.</span></div>
+<div><b>Free</b><span>No subscription, no ads.</span></div>
+</div></section>
+
+<div class="wrap"><div class="cta"><h2>Your AI stays<br>on your phone.</h2><p>Private, free, and works offline.</p><a class="badge"><svg viewBox="0 0 384 512" width="17" height="21" fill="currentColor"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg><span><small>Download on the</small>App Store</span></a></div></div>
+<footer><div class="wrap fin"><a class="wm" style="font-size:16px"><svg class="mk" viewBox="260 220 510 590" aria-hidden="true"><path d="M326,770 V344 Q326,274 396,274 C556,274 468,750 628,750 Q698,750 698,680 V254" fill="none" stroke="currentColor" stroke-width="82" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Nile.</span></a><span>© 2026 Nile · getnile.app</span><div class="fl"><a>Privacy</a><a>Support</a><a>Press</a></div></div></footer>
+
+<script>
+(function(){
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const wait=ms=>new Promise(r=>setTimeout(r,ms));
+  const $=id=>document.getElementById(id);
+  function pieces(s){const out=[];const ws=s.split(' ');ws.forEach((w,i)=>{const sp=i<ws.length-1?' ':'';if(w.length>7){out.push(w.slice(0,4));out.push(w.slice(4)+sp);}else out.push(w+sp);});return out;}
+  const STEP=50;
+  async function stream(el,text,log){
+    const toks=pieces(text);
+    el.innerHTML=toks.map(x=>'<span class="tk">'+x+'</span>').join('');
+    const spans=el.querySelectorAll('.tk'); const t0=performance.now();
+    for(let i=0;i<spans.length;i++){const d=t0+i*STEP-performance.now();if(d>0)await wait(d);spans[i].classList.add('on');if(log)log.push(performance.now());}
+    return toks.length;
+  }
+  function showAll(el,text){el.innerHTML=pieces(text).map(x=>'<span class="tk on">'+x+'</span>').join('');}
+  function whenVisible(el,fn){let started=false;const io=new IntersectionObserver(es=>{const v=es[0].isIntersecting;fn.vis=v;if(v&&!started){started=true;fn();}},{threshold:.35});io.observe(el);}
+
+  /* ---------- hero chat ---------- */
+  const REASON='You asked what your name is. I saved it in my memories, so let me look it up.';
+  const REPLY='Your saved name is William. I keep it in memory on your phone, so I can use it whenever you ask.';
+  const H={emp:$('emp'),pad:$('hpad'),ub:$('hub'),ue:$('hue'),th:$('hth'),rs:$('hrs'),done:$('hdone'),ar:$('har'),ai:$('hai'),ch:$('herochat')};
+  window.__nileLog=[];
+  function hFinal(){H.ch.classList.remove('fade');H.emp.classList.add('off');H.pad.style.opacity=1;H.ub.classList.add('on');H.ue.classList.add('on');H.th.classList.add('hide');H.done.classList.add('on');showAll(H.ar,REPLY);H.ai.classList.add('on');}
+  function hReset(){H.ch.classList.remove('fade');H.emp.classList.remove('off');H.pad.style.opacity=0;[H.ub,H.ue,H.ai].forEach(e=>e.classList.remove('on'));H.th.classList.add('hide');H.th.classList.remove('coll');H.rs.innerHTML='';H.rs.style.maxHeight='';H.done.classList.remove('on');H.ar.innerHTML='';}
+  async function hRun(){
+    hReset(); await wait(1400);
+    H.emp.classList.add('off'); H.pad.style.opacity=1;
+    H.ub.classList.add('on'); await wait(250); H.ue.classList.add('on'); await wait(650);
+    H.th.classList.remove('hide'); await wait(600);
+    await stream(H.rs,REASON); await wait(500);
+    H.th.classList.add('coll'); await wait(420);
+    H.th.classList.add('hide'); H.done.classList.add('on'); await wait(250);
+    window.__nileLog=[];
+    await stream(H.ar,REPLY,window.__nileLog);
+    await wait(250); H.ai.classList.add('on');
+    await wait(3800);
+    H.ch.classList.add('fade'); await wait(600);
+  }
+  if(reduce){hFinal();}
+  else{const f=async function(){while(true){if(!f.vis){await wait(300);continue;}await hRun();}};whenVisible($('heroapp'),f);}
+
+  /* ---------- slides ---------- */
+  const SREASON='The user wants a slide deck on "how you work". It\'s about how Nile works, so let me plan five slides: a title, privacy, tool categories, a workflow example, and a design note.';
+  const TITLES=['How I Work','On-Device & Private','Tool Categories','Workflow Example','Design Philosophy'];
+  const S={ch:$('schat'),ub:$('sub'),ue:$('sue'),th:$('sth'),rs:$('srs'),sv:$('sv'),pg:$('spg'),dots:[...$('sdots').children],sls:[...document.querySelectorAll('#slw .sl')],tt:$('stt')};
+  function sShow(i){S.sls.forEach((s,k)=>s.classList.toggle('on',k===i));S.dots.forEach((d,k)=>{d.classList.toggle('on',k===i);d.style.display=k<=i?'':'none';});S.pg.textContent=(i+1)+' / '+(i+1);S.tt.textContent=TITLES[i];}
+  function sFinal(){S.ch.classList.remove('fade');S.sv.classList.remove('fade');S.ub.classList.add('on');S.ue.classList.add('on');S.th.classList.add('hide');S.sv.classList.add('on');sShow(4);}
+  function sReset(){S.ch.classList.remove('fade');S.sv.classList.remove('fade');[S.ub,S.ue].forEach(e=>e.classList.remove('on'));S.th.classList.add('hide');S.th.classList.remove('coll');S.rs.innerHTML='';S.sv.classList.remove('on');sShow(0);}
+  async function sRun(){
+    sReset(); await wait(600);
+    S.ub.classList.add('on'); await wait(250); S.ue.classList.add('on'); await wait(600);
+    S.th.classList.remove('hide'); await wait(500);
+    await stream(S.rs,SREASON); await wait(600);
+    S.sv.classList.add('on'); await wait(1300);
+    for(let i=1;i<5;i++){sShow(i);await wait(1500);}
+    await wait(2800);
+    const app=$('slidesapp'); app.style.transition='opacity .5s'; app.style.opacity=0; await wait(600); sReset(); app.style.opacity=1;
+  }
+  if(reduce){sFinal();}
+  else{const f=async function(){while(true){if(!f.vis){await wait(300);continue;}await sRun();}};whenVisible($('slidesapp'),f);}
+
+  window.__nileFinal=function(){hFinal();sFinal();};
+})();
+</script>
+</body></html>
